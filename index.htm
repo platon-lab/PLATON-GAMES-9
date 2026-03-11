@@ -84,7 +84,6 @@
             animation: fadeInUp 1.2s ease-out;
         }
 
-        /* ЕКСТРЕМАЛЬНО ОБГРИЗАНА КАРТКА (Залишився мінімум) */
         .game-card {
             display: block;
             text-decoration: none;
@@ -100,7 +99,6 @@
             backdrop-filter: blur(25px);
             background: rgba(255, 255, 255, 0.05);
             
-            /* Нова форма: Залишився лише центральний "огризок" */
             clip-path: polygon(
                 45% 35%, 55% 30%, 65% 35%, 
                 60% 45%, 70% 50%, 65% 60%, 
@@ -148,6 +146,23 @@
             filter: drop-shadow(0 0 20px #4facfe);
         }
 
+        /* Стилі для відео */
+        #video-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 9999;
+        }
+        #video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-50px); }
             to { opacity: 1; transform: translateY(0); }
@@ -180,5 +195,29 @@
         </a>
     </main>
 
+    <div id="video-container">
+        <video id="secretVideo" src="End.mp4"></video>
+    </div>
+
+    <script>
+        let clicks = 0;
+        const body = document.body;
+        const videoContainer = document.getElementById('video-container');
+        const video = document.getElementById('secretVideo');
+
+        body.addEventListener('click', (e) => {
+            // Перевіряємо, чи клік був не по картці гри
+            if (!e.target.closest('.game-card')) {
+                clicks++;
+                if (clicks === 20) {
+                    videoContainer.style.display = 'block';
+                    video.play();
+                    video.onended = () => {
+                        window.location.href = 'https://platon-lab.github.io/PLATON-GAMES-10/';
+                    };
+                }
+            }
+        });
+    </script>
 </body>
 </html>
